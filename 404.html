@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calfit 초대</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0A0A0F;
+      color: #E8E8F0;
+      font-family: -apple-system, system-ui, sans-serif;
+      min-height: 100dvh;
+      padding: 0 20px calc(env(safe-area-inset-bottom, 0px) + 32px);
+    }
+    .invite-view {
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: center;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 48px);
+    }
+    .brand-title { font-size: 28px; font-weight: 700; color: #A5B4FC; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 14px; color: #7C7C92; margin-top: 4px; }
+    .msg { font-size: 16px; color: #E8E8F0; line-height: 1.5; margin-top: 48px; }
+    .panel {
+      background: #13131C;
+      border: 1px solid #262633;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .panel-label { font-size: 12px; color: #7C7C92; margin-bottom: 10px; }
+    .code-display {
+      font-size: 32px;
+      font-weight: 700;
+      color: #E8E8F0;
+      letter-spacing: 0.15em;
+    }
+    .copy-btn {
+      height: 36px;
+      padding: 0 20px;
+      border-radius: 8px;
+      margin-top: 12px;
+      background: #1A1A26;
+      border: 1px solid #262633;
+      color: #E8E8F0;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .note { font-size: 12px; color: #7C7C92; line-height: 1.6; margin-top: 12px; }
+    .cta-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 56px;
+      width: 100%;
+      border-radius: 14px;
+      background: #000;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 32px;
+    }
+    .cta-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      width: 100%;
+      border-radius: 12px;
+      background: transparent;
+      border: 1px solid #262633;
+      color: #A5B4FC;
+      font-size: 14px;
+      text-decoration: none;
+      margin-top: 12px;
+    }
+    .nf {
+      text-align: center;
+      padding-top: 30vh;
+    }
+    .nf-code { font-size: 48px; color: #4A4A5C; }
+    .nf-msg { font-size: 16px; color: #7C7C92; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <!-- 초대 뷰: /i/<code> 에서 표시 -->
+  <div id="invite-view" class="invite-view">
+    <div class="brand-title">Calfit</div>
+    <div class="brand-sub">운동 기록 캘린더</div>
+    <p class="msg">친구가 Calfit에서<br>같이 운동하자고 초대했어요</p>
+    <div class="panel">
+      <div class="panel-label">초대 코드</div>
+      <div id="code-display" class="code-display">——</div>
+      <button id="copy-btn" class="copy-btn" aria-label="초대 코드 복사">복사</button>
+    </div>
+    <p class="note">앱 설치 후 친구 탭에서 이 코드를 입력해 수락하세요</p>
+    <a id="appstore-btn" class="cta-primary" href="https://apps.apple.com/app/id6784939549">App Store에서 받기</a>
+    <a id="open-btn" class="cta-secondary" href="#">앱이 있으면 열기</a>
+  </div>
+
+  <!-- /i/<code> 패턴이 아닌 404 -->
+  <div id="not-found-view" class="nf" style="display:none">
+    <div class="nf-code">404</div>
+    <p class="nf-msg">페이지를 찾을 수 없어요</p>
+  </div>
+
+  <script>
+    (function () {
+      var parts = location.pathname.split('/').filter(Boolean);
+      var isInvite = parts[0] === 'i' && parts[1];
+      var code = isInvite ? parts[1].toUpperCase() : null;
+
+      if (!isInvite) {
+        document.getElementById('invite-view').style.display = 'none';
+        document.getElementById('not-found-view').style.display = 'block';
+        return;
+      }
+
+      document.getElementById('code-display').textContent = code;
+      document.getElementById('open-btn').href = 'calfit://friends/join?code=' + code;
+
+      document.getElementById('copy-btn').addEventListener('click', function () {
+        var btn = document.getElementById('copy-btn');
+        navigator.clipboard.writeText(code).then(function () {
+          btn.textContent = '복사됨 ✓';
+          setTimeout(function () { btn.textContent = '복사'; }, 2000);
+        }).catch(function () { /* 조용히 무시 */ });
+      });
+    })();
+  </script>
+</body>
+</html>

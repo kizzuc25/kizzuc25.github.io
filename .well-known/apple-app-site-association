@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["G328DZA6YK.studio.hatysa.calfit.cacaboys"],
+        "components": [
+          { "/": "/i/*" }
+        ]
+      }
+    ]
+  }
+}
